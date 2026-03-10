@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans>
+    <bean id="thriftEndpoint" class="com.example.ThriftOrderEndpoint">
+        <property name="orderFacade" ref="orderFacade"/>
+    </bean>
+    <bean id="orderFacade" class="com.example.OrderFacade">
+        <property name="orderService" ref="orderService"/>
+    </bean>
+    <bean id="orderService" class="com.example.OrderService">
+        <property name="paymentClient" ref="paymentThriftClient"/>
+    </bean>
+    <bean id="paymentThriftClient" class="com.partner.PaymentThriftClient"/>
+</beans>
